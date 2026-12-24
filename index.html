@@ -4,664 +4,291 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026 Christmas Miracle NFL Contest</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-pure: #000000;
-      --surface: #0b0e0c;
-      --neon: #39ff14;
-      --neon-bright: #00e639;
-      --neon-border: rgba(57, 255, 20, 0.9);
+      --bg: #0b0f0c;
+      --panel: #131a15;
+      --panel-2: #19231c;
+      --border: #26382c;
+      --neon: #22ff66;
+      --neon-dim: rgba(34, 255, 102, 0.14);
+      --text: #eef7f0;
+      --muted: #9ab0a1;
+      --danger: #ff5c5c;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg-pure);
-      color: #f2fff6;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 16px;
     }
-
-    .dk-frame {
-      border: 2px solid var(--neon-border);
-      box-shadow: 0 0 18px rgba(0, 230, 57, 0.18), inset 0 0 10px rgba(0, 230, 57, 0.06);
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .hero {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
-
-    .dk-neon-text {
-      color: var(--neon);
-      text-shadow: 0 0 14px rgba(0, 230, 57, 0.35);
-    }
-
-    .pixel-canvas {
+    canvas {
+      width: 72px;
+      height: 72px;
       image-rendering: pixelated;
-      image-rendering: crisp-edges;
+      border: 2px solid var(--neon);
+      border-radius: 10px;
+      background: #070a08;
+      flex-shrink: 0;
     }
-
-    .pick-btn {
-      transition: transform 0.08s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    h1 { margin: 0 0 6px; font-size: 1.25rem; color: var(--neon); letter-spacing: 0.02em; }
+    .meta { color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
-
-    .pick-btn:active {
-      transform: scale(0.985);
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--neon); }
+    .market { margin-bottom: 12px; }
+    .market-label { font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 10px;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
     }
-
-    .pick-btn[aria-pressed="true"] {
-      background: linear-gradient(180deg, rgba(57, 255, 20, 0.28) 0%, rgba(0, 230, 57, 0.16) 100%);
-      border-color: var(--neon-bright);
-      box-shadow: 0 0 14px rgba(0, 230, 57, 0.38);
-      color: #ffffff;
+    .opt.active {
+      border-color: var(--neon);
+      background: var(--neon-dim);
+      box-shadow: 0 0 0 1px var(--neon);
+      font-weight: 700;
     }
-
-    .submit-cta {
-      background: linear-gradient(180deg, #39ff14 0%, #00e639 100%);
-      color: #000000;
-      box-shadow: 0 0 24px rgba(0, 230, 57, 0.45);
-      transition: transform 0.09s ease, filter 0.15s ease;
+    label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
     }
-
-    .submit-cta:hover:not(:disabled) {
-      filter: brightness(1.06);
+    .submit-btn {
+      width: 100%;
+      background: var(--neon);
+      color: #061109;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.04em;
     }
-
-    .submit-cta:active:not(:disabled) {
-      transform: scale(0.985);
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      display: none;
+      white-space: pre-wrap;
     }
-
-    .submit-cta:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .status.ok { display: block; background: var(--neon-dim); border: 1px solid var(--neon); color: var(--text); }
+    .status.err { display: block; background: rgba(255,92,92,0.14); border: 1px solid var(--danger); color: #ffd4d4; }
   </style>
 </head>
-<body class="min-h-screen bg-black text-[#f2fff6] pb-12">
-  <main class="mx-auto w-full max-w-md px-3 pt-3 sm:px-4 sm:pt-5">
-    <!-- Header with 8-bit Santa-hat portrait avatar (No Host Setup UI) -->
-    <header class="dk-frame relative mb-3 rounded-2xl bg-[#070908] p-3">
-      <div class="flex items-center gap-3">
-        <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-[#39ff14] bg-[#0e1510] shadow-[0_0_14px_rgba(0,230,57,0.3)]">
-          <canvas
-            id="santa-avatar-canvas"
-            width="24"
-            height="24"
-            class="pixel-canvas h-full w-full"
-            role="img"
-            aria-label="8-bit bearded host portrait wearing a red and white Santa hat"
-          ></canvas>
-        </div>
-
-        <div class="min-w-0 flex-1">
-          <h1 class="dk-neon-text text-lg leading-tight font-black tracking-tight uppercase sm:text-xl">
-            2026 CHRISTMAS MIRACLE NFL CONTEST
-          </h1>
-          <p class="mt-1 text-[11px] font-semibold text-[#98f5b8]">
-            Christmas Day Slate • Locks Fri 12:00 PM CT
-          </p>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <canvas id="santa-avatar-canvas" width="24" height="24"></canvas>
+      <div>
+        <h1>CHRISTMAS MIRACLE NFL CONTEST</h1>
+        <div class="meta">
+          12 Picks (4 per game: Spread, Total, 2 QB O/U Props) + 3-Game Tiebreaker<br />
+          Buy-In: $100 &bull; PRIZE PAYOUTS: 65% / 25% / 10% &bull; Locks Fri Dec 25, 12:00 PM CT
         </div>
       </div>
-    </header>
+    </div>
 
-    <form id="contest-form" class="space-y-3" novalidate>
-      <!-- Contestant Name -->
-      <section class="dk-frame rounded-2xl bg-[#0b0e0c] p-3">
-        <label for="contestant-name" class="block text-xs font-black tracking-wider text-[#39ff14] uppercase">
-          CONTESTANT NAME:
-        </label>
-        <input
-          id="contestant-name"
-          name="contestantName"
-          type="text"
-          required
-          autocomplete="name"
-          placeholder="Enter your name..."
-          class="mt-1.5 w-full rounded-xl border border-[#39ff14]/60 bg-black px-3.5 py-2.5 text-sm font-bold text-white placeholder-[#5f826a] focus:border-[#00e639] focus:outline-none focus:ring-2 focus:ring-[#00e639]/30"
-        />
-      </section>
+    <form id="contest-form">
+      <div class="card">
+        <h2>Contestant Info</h2>
+        <label for="contestant-name">Your Name</label>
+        <input id="contestant-name" type="text" placeholder="e.g. Alex M." required />
+      </div>
 
-      <!-- Rules & Payout Card -->
-      <section class="dk-frame rounded-2xl bg-[#09120c] p-3 text-xs leading-relaxed">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#39ff14]/30 pb-2 text-xs font-black tracking-wide text-[#39ff14] uppercase sm:text-sm">
-          <span>BUY-IN: $100</span>
-          <span>PRIZE PAYOUTS: 65% / 25% / 10%</span>
-        </div>
-        <p class="mt-2 font-extrabold text-white">
-          12 TOTAL PICKS (4 PER GAME): <span class="text-[#39ff14]">1 SPREAD · 1 TOTAL · PICK OVER OR UNDER FOR EACH QB</span>
-        </p>
-        <p class="mt-1 text-[#c6f8d7]">
-          <span class="font-extrabold text-[#39ff14]">TIEBREAKER:</span> Total points across all 3 games (closest wins).
-        </p>
-        <div class="mt-2.5 flex items-center justify-between rounded-xl bg-black px-3 py-1.5 text-[11px] font-extrabold">
-          <span class="text-[#98f5b8]">Locks Fri 12:00 PM CT</span>
-          <span id="total-counter-badge" class="rounded-lg border border-[#39ff14]/60 bg-[#39ff14]/15 px-2.5 py-0.5 text-[#39ff14]">
-            0/12 total
-          </span>
-        </div>
-      </section>
+      <div id="games-container"></div>
 
-      <!-- Three Christmas Day Game Cards -->
-      <div id="games-container" class="space-y-3"></div>
+      <div class="card">
+        <h2>Tiebreaker</h2>
+        <label for="tiebreaker">3-Game Combined Total Points</label>
+        <input id="tiebreaker" type="number" min="0" max="250" placeholder="e.g. 142" required />
+      </div>
 
-      <!-- Tiebreaker Card -->
-      <section class="dk-frame rounded-2xl bg-[#00e639] p-3 text-black">
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <label for="tiebreaker-pts" class="block text-sm font-black tracking-tight uppercase">
-              TIEBREAKER - 3-GAME TOTAL PTS
-            </label>
-            <p class="text-xs font-bold text-black/85">Locks Fri 12:00 PM CT</p>
-          </div>
-          <input
-            id="tiebreaker-pts"
-            name="tiebreakerPoints"
-            type="number"
-            inputmode="numeric"
-            step="1"
-            min="0"
-            required
-            placeholder="e.g. 142"
-            class="w-full rounded-xl border-2 border-black bg-black px-3.5 py-2 text-base font-black text-[#39ff14] placeholder-[#5a8f6b] focus:outline-none sm:w-32"
-          />
-        </div>
-      </section>
-
-      <!-- Status / Validation Banner -->
-      <div id="status-banner" class="hidden rounded-2xl border px-3.5 py-2.5 text-xs font-bold" role="status"></div>
-
-      <!-- Full-Width SUBMIT PICKS Button -->
-      <button
-        id="submit-btn"
-        type="submit"
-        class="submit-cta w-full rounded-2xl py-4 text-base font-black tracking-wider uppercase"
-      >
-        SUBMIT PICKS
-      </button>
+      <button class="submit-btn" id="submit-btn" type="submit">SUBMIT PICKS</button>
+      <div class="status" id="status-box"></div>
     </form>
-
-    <!-- Confirmation Receipt Card -->
-    <section id="receipt-card" class="dk-frame mt-4 hidden rounded-2xl bg-[#08100b] p-4">
-      <div class="flex items-start justify-between gap-2 border-b border-[#39ff14]/30 pb-2.5">
-        <div>
-          <p class="text-[10px] font-black tracking-widest text-[#39ff14] uppercase">Picks Confirmed</p>
-          <h2 id="receipt-name" class="text-lg font-black text-white"></h2>
-        </div>
-        <span id="receipt-sync-badge" class="rounded-lg border border-[#39ff14]/50 bg-[#39ff14]/15 px-2.5 py-1 text-[10px] font-extrabold text-[#39ff14]">
-          Saved Locally
-        </span>
-      </div>
-
-      <ul id="receipt-picks" class="mt-3 space-y-1.5 text-xs"></ul>
-
-      <div class="mt-3 flex items-center justify-between rounded-xl border border-[#39ff14]/30 bg-black px-3 py-2 text-xs font-extrabold">
-        <span class="text-[#98f5b8]">Tiebreaker (3-Game Total)</span>
-        <span id="receipt-tb" class="text-[#39ff14]"></span>
-      </div>
-
-      <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <button
-          id="copy-chat-btn"
-          type="button"
-          class="submit-cta rounded-xl px-3 py-3 text-xs font-black uppercase"
-        >
-          Copy Picks for Group Chat
-        </button>
-        <button
-          id="new-entry-btn"
-          type="button"
-          class="rounded-xl border border-[#39ff14]/60 bg-black px-3 py-3 text-xs font-extrabold text-[#39ff14] hover:bg-[#39ff14]/15"
-        >
-          Edit / New Entry
-        </button>
-      </div>
-    </section>
-  </main>
+  </div>
 
   <script>
-    // Configure your Google Apps Script Web App doPost(e) URL here
-    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwSW0tg7FbrNonClimzBGj1_K4_Znu-GmZxMm_uFlKrUS-bDRzxJkDU5GcPhAcbzxy4/exec';
-    const LOCAL_SUBMISSIONS_KEY = 'xmas_miracle_2026_submissions';
-
-    // Render crisp 8-bit bearded Santa-hat portrait onto the 24x24 canvas
-    function renderPixelSantaAvatar() {
-      try {
-        const canvas = document.getElementById('santa-avatar-canvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const palette = {
-          '.': null,
-          'K': '#090d0a',
-          'G': '#1a3322',
-          'R': '#e0192b',
-          'D': '#9e0d1b',
-          'W': '#ffffff',
-          'S': '#e6b69b',
-          'H': '#c99679',
-          'E': '#1f2d3d',
-          'B': '#6e5a4f',
-          'T': '#4a3b33',
-          'N': '#182633'
-        };
-
-        const sprite = [
-          '........RRRRRR..........',
-          '.......RRRRRRRRR........',
-          '......RRRRRRRRRRR.......',
-          '.....RRRRRRRRRRRRWW.....',
-          '....WWWWWWWWWWWWWWWW....',
-          '....WWWWWWWWWWWWWWWW....',
-          '.....SSSSSSSSSSSSSS.....',
-          '.....SHSSSSSSSSSSHS.....',
-          '.....SSBBSSSSSSBBSS.....',
-          '.....SSEESSSSSSEESS.....',
-          '.....SSSSSSSSSSSSSS.....',
-          '.....SSSSSSHHSSSSSS.....',
-          '.....SSBBBBBBBBBBSS.....',
-          '.....SSBBWWWWWWBBSS.....',
-          '......SBBTTTTTTBBS......',
-          '.......BBBBBBBBBB.......',
-          '........TTTTTTTT........',
-          '......NNNNSSSSNNNN......',
-          '....NNNNNNNNNNNNNNNN....',
-          '...NNNNNNGGGGGNNNNNN....',
-          '..NNNNNNNGGGGGNNNNNNN...',
-          '..NNNNNNNNNNNNNNNNNNN...',
-          '..NNNNNNNNNNNNNNNNNNN...',
-          '..NNNNNNNNNNNNNNNNNNN...'
-        ];
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        sprite.forEach((row, y) => {
-          for (let x = 0; x < row.length; x++) {
-            const color = palette[row[x]];
-            if (color) {
-              ctx.fillStyle = color;
-              ctx.fillRect(x, y, 1, 1);
-            }
-          }
-        });
-      } catch (_) {
-        // Ignore canvas errors in restricted environments
-      }
-    }
-
-    // Inline SVG team crests
-    const CRESTS = {
-      GB: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><rect width="36" height="28" rx="5" fill="#183725"/><ellipse cx="18" cy="14" rx="14" ry="9" fill="none" stroke="#ffb612" stroke-width="2.5"/><text x="18" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">GB</text></svg>`,
-      CHI: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><ellipse cx="18" cy="14" rx="15" ry="11" fill="#0b162a" stroke="#c83803" stroke-width="2.5"/><text x="18" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">CHI</text></svg>`,
-      BUF: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><rect width="36" height="28" rx="5" fill="#00338d"/><path d="M5 17 L24 9 L31 12 L15 21 Z" fill="#c60c30"/><text x="18" y="17" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="900">BUF</text></svg>`,
-      DEN: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><rect width="36" height="28" rx="5" fill="#fb4f14"/><path d="M4 21 L28 7 L33 13 L12 24 Z" fill="#002244"/><text x="18" y="17" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="900">DEN</text></svg>`,
-      LA: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><rect width="36" height="28" rx="5" fill="#003594"/><circle cx="18" cy="14" r="9.5" fill="none" stroke="#ffa300" stroke-width="2.5"/><text x="18" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">LA</text></svg>`,
-      SEA: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><rect width="36" height="28" rx="5" fill="#002244"/><path d="M4 13 Q18 4 32 13 L25 21 L11 21 Z" fill="#69be28"/><text x="18" y="17.5" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="900">SEA</text></svg>`
-    };
+    // Paste your deployed Google Apps Script /exec URL between the single quotes
+    const WEBHOOK_URL = '';
+    const LOCAL_KEY = 'xmas_miracle_2026_entry';
 
     const GAMES = [
       {
-        id: 'gb_chi',
-        time: 'FRI DEC 25 · 12:00 PM CT',
-        matchup: 'GB PACKERS @ CHI BEARS',
-        away: 'GB',
-        home: 'CHI',
-        groups: [
-          {
-            key: 'gb_chi_spread',
-            label: '1) SPREAD (PICK 1)',
-            options: ['GB PACKERS +3.5 (-119)', 'CHI BEARS -3.5 (-101)']
-          },
-          {
-            key: 'gb_chi_total',
-            label: '2) GAME TOTAL (PICK 1)',
-            options: ['OVER 48.5 (-104)', 'UNDER 48.5 (-115)']
-          },
-          {
-            key: 'gb_chi_qb1',
-            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — J. LOVE',
-            options: ['J. LOVE OVER 268.5', 'J. LOVE UNDER 268.5']
-          },
-          {
-            key: 'gb_chi_qb2',
-            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — C. WILLIAMS',
-            options: ['C. WILLIAMS OVER 237.5', 'C. WILLIAMS UNDER 237.5']
-          }
+        title: 'Game 1: GB @ CHI (12:00 PM CT)',
+        markets: [
+          { key: 'g1Spread', label: 'Spread', a: 'GB PACKERS +3.5 (-119)', b: 'CHI BEARS -3.5 (-101)' },
+          { key: 'g1Total', label: 'Total', a: 'OVER 48.5 (-104)', b: 'UNDER 48.5 (-115)' },
+          { key: 'g1Love', label: 'J. Love Passing Yards', a: 'OVER 268.5', b: 'UNDER 268.5' },
+          { key: 'g1Williams', label: 'C. Williams Passing Yards', a: 'OVER 237.5', b: 'UNDER 237.5' }
         ]
       },
       {
-        id: 'buf_den',
-        time: 'FRI DEC 25 · 3:30 PM CT',
-        matchup: 'BUF BILLS @ DEN BRONCOS',
-        away: 'BUF',
-        home: 'DEN',
-        groups: [
-          {
-            key: 'buf_den_spread',
-            label: '1) SPREAD (PICK 1)',
-            options: ['BUF BILLS -3 (-117)', 'DEN BRONCOS +3 (-102)']
-          },
-          {
-            key: 'buf_den_total',
-            label: '2) GAME TOTAL (PICK 1)',
-            options: ['OVER 52.5 (-108)', 'UNDER 52.5 (-111)']
-          },
-          {
-            key: 'buf_den_qb1',
-            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — J. ALLEN',
-            options: ['J. ALLEN OVER 240.5', 'J. ALLEN UNDER 240.5']
-          },
-          {
-            key: 'buf_den_qb2',
-            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — B. NIX',
-            options: ['B. NIX OVER 232.5', 'B. NIX UNDER 232.5']
-          }
+        title: 'Game 2: BUF @ DEN (3:30 PM CT)',
+        markets: [
+          { key: 'g2Spread', label: 'Spread', a: 'BUF BILLS -3 (-117)', b: 'DEN BRONCOS +3 (-102)' },
+          { key: 'g2Total', label: 'Total', a: 'OVER 52.5 (-108)', b: 'UNDER 52.5 (-111)' },
+          { key: 'g2Allen', label: 'J. Allen Passing Yards', a: 'OVER 240.5', b: 'UNDER 240.5' },
+          { key: 'g2Nix', label: 'B. Nix Passing Yards', a: 'OVER 232.5', b: 'UNDER 232.5' }
         ]
       },
       {
-        id: 'la_sea',
-        time: 'FRI DEC 25 · 7:15 PM CT',
-        matchup: 'LA RAMS @ SEA SEAHAWKS',
-        away: 'LA',
-        home: 'SEA',
-        groups: [
-          {
-            key: 'la_sea_spread',
-            label: '1) SPREAD (PICK 1)',
-            options: ['LA RAMS +3.5 (-109)', 'SEA SEAHAWKS -3.5 (-110)']
-          },
-          {
-            key: 'la_sea_total',
-            label: '2) GAME TOTAL (PICK 1)',
-            options: ['OVER 38.5 (-114)', 'UNDER 38.5 (-105)']
-          },
-          {
-            key: 'la_sea_qb1',
-            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — S. DARNOLD',
-            options: ['S. DARNOLD OVER 214.5', 'S. DARNOLD UNDER 214.5']
-          },
-          {
-            key: 'la_sea_qb2',
-            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — M. STAFFORD',
-            options: ['M. STAFFORD OVER 194.5', 'M. STAFFORD UNDER 194.5']
-          }
+        title: 'Game 3: LA @ SEA (7:15 PM CT)',
+        markets: [
+          { key: 'g3Spread', label: 'Spread', a: 'LA RAMS +3.5 (-109)', b: 'SEA SEAHAWKS -3.5 (-110)' },
+          { key: 'g3Total', label: 'Total', a: 'OVER 38.5 (-114)', b: 'UNDER 38.5 (-105)' },
+          { key: 'g3Darnold', label: 'S. Darnold Passing Yards', a: 'OVER 214.5', b: 'UNDER 214.5' },
+          { key: 'g3Stafford', label: 'M. Stafford Passing Yards', a: 'OVER 194.5', b: 'UNDER 194.5' }
         ]
       }
     ];
 
-    const selectedPicks = {};
-    let lastChatSummary = '';
+    const selections = {};
+    const container = document.getElementById('games-container');
 
-    function saveSubmissionLocally(payload) {
-      try {
-        const existing = JSON.parse(localStorage.getItem(LOCAL_SUBMISSIONS_KEY) || '[]');
-        existing.push(payload);
-        localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(existing));
-      } catch (_) {
-        // Ignore storage errors
-      }
-    }
-
-    function renderGames() {
-      const container = document.getElementById('games-container');
-      container.innerHTML = '';
-
-      GAMES.forEach((game) => {
-        const section = document.createElement('section');
-        section.className = 'dk-frame rounded-2xl bg-[#0b0e0c] p-3';
-
-        const header = `
-          <div class="mb-2.5 flex items-center justify-between gap-2 border-b border-[#39ff14]/30 pb-2">
-            <div class="flex items-center gap-2 min-w-0">
-              ${CRESTS[game.away]}
-              <div class="min-w-0">
-                <p class="text-[10px] font-bold tracking-wider text-[#98f5b8] uppercase">${game.time}</p>
-                <h2 class="truncate text-sm font-black text-white">${game.matchup}</h2>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span data-game-counter="${game.id}" class="rounded-lg border border-[#39ff14]/50 bg-black px-2 py-0.5 text-[11px] font-black text-[#39ff14]">
-                0/4
-              </span>
-              ${CRESTS[game.home]}
-            </div>
+    GAMES.forEach(game => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<h2>${game.title}</h2>`;
+      game.markets.forEach(m => {
+        const block = document.createElement('div');
+        block.className = 'market';
+        block.innerHTML = `
+          <div class="market-label">${m.label}</div>
+          <div class="opts">
+            <button type="button" class="opt" data-key="${m.key}" data-val="${m.a}">${m.a}</button>
+            <button type="button" class="opt" data-key="${m.key}" data-val="${m.b}">${m.b}</button>
           </div>
         `;
-
-        const groups = game.groups.map((grp) => {
-          const buttons = grp.options.map((opt) => {
-            const safeVal = opt.replace(/"/g, '&quot;');
-            return `
-              <button
-                type="button"
-                data-game="${game.id}"
-                data-group="${grp.key}"
-                data-value="${safeVal}"
-                aria-pressed="false"
-                class="pick-btn flex items-center gap-2 rounded-xl border border-[#39ff14]/30 bg-black px-2.5 py-2.5 text-left text-xs font-bold text-[#d8ffe2] hover:border-[#39ff14]/70"
-              >
-                <span class="pick-check inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#39ff14]/60 text-[10px] font-black text-black"></span>
-                <span class="leading-snug">${opt}</span>
-              </button>
-            `;
-          }).join('');
-
-          return `
-            <div class="mt-2.5 first:mt-0">
-              <p class="mb-1 text-[10px] font-black tracking-wider text-[#39ff14] uppercase">${grp.label}</p>
-              <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                ${buttons}
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        section.innerHTML = header + groups;
-        container.appendChild(section);
+        card.appendChild(block);
       });
+      container.appendChild(card);
+    });
 
-      container.querySelectorAll('.pick-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.group;
-          const val = btn.dataset.value;
-          selectedPicks[key] = val;
+    container.addEventListener('click', e => {
+      const btn = e.target.closest('.opt');
+      if (!btn) return;
+      const key = btn.dataset.key;
+      const val = btn.dataset.val;
+      selections[key] = val;
+      container.querySelectorAll(`.opt[data-key="${key}"]`).forEach(el => {
+        el.classList.toggle('active', el === btn);
+      });
+    });
 
-          container.querySelectorAll(`.pick-btn[data-group="${key}"]`).forEach((sib) => {
-            const active = sib.dataset.value === val;
-            sib.setAttribute('aria-pressed', String(active));
-            const box = sib.querySelector('.pick-check');
-            box.classList.toggle('bg-[#00e639]', active);
-            box.classList.toggle('border-[#00e639]', active);
-            box.textContent = active ? '✓' : '';
-          });
-
-          updateCounters();
+    function renderSantaAvatar() {
+      const canvas = document.getElementById('santa-avatar-canvas');
+      const ctx = canvas.getContext('2d');
+      const art = [
+        '........RRRRRR..........',
+        '.......RRRRRRRR.........',
+        '......WWWWWWWWWW........',
+        '......SSSSSSSSSS........',
+        '.....SSBBSSSSBBSS.......',
+        '.....SSSSSSSSSSSS.......',
+        '.....SSSWWWWWSS.........',
+        '.....WWWWWWWWWWW........',
+        '....WWWWWWWWWWWWW.......',
+        '....WWWWWWWWWWWWW.......',
+        '.....WWWWWWWWWWW........',
+        '......WWWWWWWWW.........'
+      ];
+      const colors = { R: '#ff2e4c', W: '#f3f7f4', S: '#f2c49b', B: '#111613' };
+      art.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+          if (!colors[ch]) return;
+          ctx.fillStyle = colors[ch];
+          ctx.fillRect(x, y + 6, 1, 1);
         });
       });
     }
+    renderSantaAvatar();
 
-    function updateCounters() {
-      let totalCount = 0;
+    const form = document.getElementById('contest-form');
+    const statusBox = document.getElementById('status-box');
+    const submitBtn = document.getElementById('submit-btn');
 
-      GAMES.forEach((game) => {
-        const count = game.groups.reduce((acc, g) => acc + (selectedPicks[g.key] ? 1 : 0), 0);
-        totalCount += count;
-        const badge = document.querySelector(`[data-game-counter="${game.id}"]`);
-        if (badge) {
-          badge.textContent = `${count}/4`;
-          badge.classList.toggle('bg-[#00e639]', count === 4);
-          badge.classList.toggle('text-black', count === 4);
-        }
-      });
-
-      const totalBadge = document.getElementById('total-counter-badge');
-      totalBadge.textContent = `${totalCount}/12 total`;
-      totalBadge.classList.toggle('bg-[#00e639]', totalCount === 12);
-      totalBadge.classList.toggle('text-black', totalCount === 12);
-    }
-
-    function showStatus(msg, isError = false) {
-      const banner = document.getElementById('status-banner');
-      banner.classList.remove('hidden', 'border-rose-500', 'bg-rose-950/70', 'text-rose-200', 'border-[#39ff14]', 'bg-[#0b1f12]', 'text-[#b7ffca]');
-      if (isError) {
-        banner.classList.add('border-rose-500', 'bg-rose-950/70', 'text-rose-200');
-      } else {
-        banner.classList.add('border-[#39ff14]', 'bg-[#0b1f12]', 'text-[#b7ffca]');
-      }
-      banner.textContent = msg;
-    }
-
-    function copyText(text, onOk) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(onOk).catch(() => fallbackCopy(text, onOk));
-        } else {
-          fallbackCopy(text, onOk);
-        }
-      } catch (_) {
-        fallbackCopy(text, onOk);
-      }
-    }
-
-    function fallbackCopy(text, onOk) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      if (onOk) onOk();
-    }
-
-    async function sendWebhookPayload(url, payload) {
-      return fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-    }
-
-    document.getElementById('contest-form').addEventListener('submit', async (e) => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
+      const contestantName = document.getElementById('contestant-name').value.trim();
+      const tiebreaker = document.getElementById('tiebreaker').value.trim();
 
-      const nameInput = document.getElementById('contestant-name');
-      const tbInput = document.getElementById('tiebreaker-pts');
-      const submitBtn = document.getElementById('submit-btn');
-
-      const contestantName = nameInput.value.trim();
-      if (!contestantName) {
-        showStatus('Please enter your Contestant Name.', true);
-        nameInput.focus();
-        return;
-      }
-
-      const missingCount = GAMES.reduce((acc, g) => (
-        acc + g.groups.filter((grp) => !selectedPicks[grp.key]).length
-      ), 0);
-
-      if (missingCount > 0) {
-        showStatus(`Please complete all 12 picks (${missingCount} remaining).`, true);
-        return;
-      }
-
-      const rawTb = tbInput.value.trim();
-      const tbNum = Number(rawTb);
-      if (rawTb === '' || !Number.isInteger(tbNum) || tbNum < 0) {
-        showStatus('Please enter a valid whole number for the Tiebreaker.', true);
-        tbInput.focus();
+      const allKeys = GAMES.flatMap(g => g.markets.map(m => m.key));
+      const missing = allKeys.filter(k => !selections[k]);
+      if (!contestantName || missing.length > 0 || !tiebreaker) {
+        statusBox.className = 'status err';
+        statusBox.textContent = `Please enter your name, tiebreaker, and all 12 picks (missing: ${missing.join(', ') || 'none'}).`;
         return;
       }
 
       const payload = {
-        type: 'entry',
-        contest: '2026 CHRISTMAS MIRACLE NFL CONTEST',
+        timestamp: new Date().toISOString(),
         contestantName,
-        picks: { ...selectedPicks },
-        tiebreakerPoints: tbNum,
-        submittedAt: new Date().toISOString()
+        picks: { ...selections },
+        tiebreaker
       };
 
-      saveSubmissionLocally(payload);
-
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(payload));
       submitBtn.disabled = true;
-      submitBtn.textContent = 'SUBMITTING...';
+      statusBox.className = 'status ok';
+      statusBox.textContent = 'Submitting picks...';
 
-      const webhookUrl = WEBHOOK_URL.trim();
-      let badge = 'Saved Locally';
-
-      if (webhookUrl) {
-        try {
-          await sendWebhookPayload(webhookUrl, payload);
-          badge = 'Sent to Google Sheets';
-          showStatus('Picks submitted! Sent to Google Sheets and receipt generated below.', false);
-        } catch (_) {
-          badge = 'Saved Locally';
-          showStatus('Could not reach Google Sheets webhook, so your picks were saved locally.', true);
-        }
-      } else {
-        showStatus('Picks saved locally. Set WEBHOOK_URL in the script to send straight to Google Sheets.', false);
+      if (!WEBHOOK_URL) {
+        statusBox.className = 'status err';
+        statusBox.textContent = 'Saved locally, but WEBHOOK_URL is blank. Paste your Apps Script /exec URL into index.html.';
+        submitBtn.disabled = false;
+        return;
       }
 
-      renderReceipt(payload, badge);
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'SUBMIT PICKS';
-    });
-
-    function renderReceipt(payload, badge) {
-      document.getElementById('receipt-name').textContent = payload.contestantName;
-      document.getElementById('receipt-sync-badge').textContent = badge;
-      document.getElementById('receipt-tb').textContent = `${payload.tiebreakerPoints} PTS`;
-
-      const list = document.getElementById('receipt-picks');
-      list.innerHTML = '';
-
-      const chatLines = [
-        `🎄 2026 CHRISTMAS MIRACLE — ${payload.contestantName}`,
-        `Buy-in: $100 | Prize Payouts: 65% / 25% / 10% | Locks Fri 12:00 PM CT`
-      ];
-
-      GAMES.forEach((g) => {
-        chatLines.push(`\n${g.matchup}`);
-        g.groups.forEach((grp) => {
-          const val = payload.picks[grp.key];
-          const li = document.createElement('li');
-          li.className = 'flex items-center justify-between gap-2 rounded-lg bg-black px-2.5 py-1.5';
-          li.innerHTML = `<span class="text-[#98f5b8]">${g.away}@${g.home}</span><span class="font-bold text-white text-right">${val}</span>`;
-          list.appendChild(li);
-          chatLines.push(`• ${val}`);
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
         });
-      });
-
-      chatLines.push(`\nTiebreaker (3-Game Total): ${payload.tiebreakerPoints} PTS`);
-      lastChatSummary = chatLines.join('\n');
-
-      const receiptCard = document.getElementById('receipt-card');
-      receiptCard.classList.remove('hidden');
-      receiptCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    document.getElementById('copy-chat-btn').addEventListener('click', () => {
-      if (!lastChatSummary) return;
-      copyText(lastChatSummary, () => {
-        showStatus('Copied picks for group chat!', false);
-      });
+        statusBox.className = 'status ok';
+        statusBox.textContent = `Submitted for ${contestantName}!\nTiebreaker: ${tiebreaker}\nAll 12 picks (including QB props) were sent to the sheet.`;
+      } catch (err) {
+        statusBox.className = 'status err';
+        statusBox.textContent = `Could not reach webhook: ${err.message}`;
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
-
-    document.getElementById('new-entry-btn').addEventListener('click', () => {
-      document.getElementById('receipt-card').classList.add('hidden');
-      document.getElementById('contestant-name').focus();
-    });
-
-    renderPixelSantaAvatar();
-    renderGames();
-    updateCounters();
   </script>
 </body>
 </html>
