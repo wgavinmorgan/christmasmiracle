@@ -1,613 +1,667 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visual Journal — Minimalist Portfolio & Commentary</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f8fafc',
-                            900: '#0f172a',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'Georgia', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <style>
-        /* Custom scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(156, 163, 175, 0.4);
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(156, 163, 175, 0.7);
-        }
-        .fade-in {
-            animation: fadeIn 0.8s ease-out forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Christmas Miracle NFL Contest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pure: #000000;
+      --surface: #0b0e0c;
+      --neon: #39ff14;
+      --neon-bright: #00e639;
+      --neon-border: rgba(57, 255, 20, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-pure);
+      color: #f2fff6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .dk-frame {
+      border: 2px solid var(--neon-border);
+      box-shadow: 0 0 18px rgba(0, 230, 57, 0.18), inset 0 0 10px rgba(0, 230, 57, 0.06);
+    }
+
+    .dk-neon-text {
+      color: var(--neon);
+      text-shadow: 0 0 14px rgba(0, 230, 57, 0.35);
+    }
+
+    .pixel-canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .pick-btn {
+      transition: transform 0.08s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .pick-btn:active {
+      transform: scale(0.985);
+    }
+
+    .pick-btn[aria-pressed="true"] {
+      background: linear-gradient(180deg, rgba(57, 255, 20, 0.28) 0%, rgba(0, 230, 57, 0.16) 100%);
+      border-color: var(--neon-bright);
+      box-shadow: 0 0 14px rgba(0, 230, 57, 0.38);
+      color: #ffffff;
+    }
+
+    .submit-cta {
+      background: linear-gradient(180deg, #39ff14 0%, #00e639 100%);
+      color: #000000;
+      box-shadow: 0 0 24px rgba(0, 230, 57, 0.45);
+      transition: transform 0.09s ease, filter 0.15s ease;
+    }
+
+    .submit-cta:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .submit-cta:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .submit-cta:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  </style>
 </head>
-<body class="bg-neutral-50 dark:bg-neutral-950 text-neutral-800 dark:text-neutral-200 font-sans transition-colors duration-300 antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-neutral-100 dark:selection:text-neutral-900">
-
-    <!-- Sticky Floating Navigation Menu -->
-    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 transform -translate-y-full opacity-0 backdrop-blur-md bg-white/80 dark:bg-neutral-950/80 border-b border-neutral-200/50 dark:border-neutral-800/50">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="#hero" class="font-serif italic font-semibold text-lg tracking-wider text-neutral-900 dark:text-neutral-100 hover:opacity-75 transition-opacity">
-                AURA <span class="text-xs not-italic font-sans text-neutral-400 font-normal">/ Journal</span>
-            </a>
-            
-            <!-- Desktop Navigation Menu -->
-            <div class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
-                <a href="#hero" class="hover:text-neutral-500 dark:hover:text-neutral-400 transition-colors">Home</a>
-                <a href="#gallery" class="hover:text-neutral-500 dark:hover:text-neutral-400 transition-colors">Archive</a>
-                <a href="#commentary" class="hover:text-neutral-500 dark:hover:text-neutral-400 transition-colors">Commentary</a>
-                <a href="#about" class="hover:text-neutral-500 dark:hover:text-neutral-400 transition-colors">About</a>
-                <a href="#contact" class="hover:text-neutral-500 dark:hover:text-neutral-400 transition-colors">Contact</a>
-            </div>
-
-            <!-- Controls (Theme Toggle & Add Button) -->
-            <div class="flex items-center space-x-3">
-                <button id="addEntryBtn" onclick="openModal()" class="px-3 py-1.5 text-xs tracking-wider uppercase bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 rounded-full hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all transform hover:scale-105 shadow-sm">
-                    <i class="fa-solid fa-plus mr-1"></i> New Post
-                </button>
-                <button id="themeToggle" onclick="toggleTheme()" class="p-2 rounded-full hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60 transition-colors text-neutral-600 dark:text-neutral-300" aria-label="Toggle Theme">
-                    <i class="fa-regular fa-moon dark:hidden text-lg"></i>
-                    <i class="fa-regular fa-sun hidden dark:block text-lg"></i>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- SECTION 1: FULL SCREEN LANDING VIEW -->
-    <section id="hero" class="relative w-full h-screen flex flex-col items-center justify-between p-4 md:p-8 overflow-hidden select-none">
-        
-        <!-- Header minimal brand overlay before scroll -->
-        <header class="w-full max-w-6xl flex justify-between items-center pt-2 px-2 z-10 opacity-80">
-            <span class="text-xs uppercase tracking-widest text-neutral-400 font-medium">Issue N° 04</span>
-            <span id="currentDate" class="text-xs uppercase tracking-widest text-neutral-400 font-medium"></span>
-        </header>
-
-        <!-- Main Hero Photo Container -->
-        <div class="relative w-full max-w-5xl h-[78vh] my-auto flex items-center justify-center">
-            <div class="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl dark:shadow-neutral-950/80 bg-neutral-200 dark:bg-neutral-900 group">
-                <!-- Main Latest Photo -->
-                <img id="mainPhoto" 
-                     src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80" 
-                     alt="Latest Photograph" 
-                     class="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
-                     onerror="this.src='https://placehold.co/1200x800/262626/ffffff?text=Latest+Photo'" />
-
-                <!-- Soft Vignette & Subtle Gradient Overlay -->
-                <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/70 via-transparent to-neutral-950/20 pointer-events-none"></div>
-
-                <!-- Overlay Info (Title & Metadata) -->
-                <div class="absolute bottom-6 left-6 right-6 md:bottom-10 md:left-10 md:right-10 flex flex-col md:flex-row md:items-end justify-between gap-4 text-white">
-                    <div class="max-w-xl">
-                        <span id="mainCategory" class="inline-block px-2.5 py-1 mb-2 text-[10px] uppercase tracking-widest bg-white/20 backdrop-blur-md border border-white/20 rounded-full font-medium">
-                            Landscape • Monochrome
-                        </span>
-                        <h1 id="mainTitle" class="font-serif text-2xl md:text-4xl lg:text-5xl font-medium tracking-tight text-shadow drop-shadow-md">
-                            Silent Reflections at Misty Dawn
-                        </h1>
-                    </div>
-                    <div class="text-xs text-neutral-300 font-light space-y-1 md:text-right">
-                        <p id="mainLocation"><i class="fa-solid fa-location-dot text-neutral-400 mr-1.5"></i> Lake Bled, Slovenia</p>
-                        <p id="mainDate"><i class="fa-regular fa-calendar text-neutral-400 mr-1.5"></i> October 24, 2026</p>
-                    </div>
-                </div>
-            </div>
+<body class="min-h-screen bg-black text-[#f2fff6] pb-12">
+  <main class="mx-auto w-full max-w-md px-3 pt-3 sm:px-4 sm:pt-5">
+    <!-- Header with 8-bit Santa-hat portrait avatar (No Host Setup UI) -->
+    <header class="dk-frame relative mb-3 rounded-2xl bg-[#070908] p-3">
+      <div class="flex items-center gap-3">
+        <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-[#39ff14] bg-[#0e1510] shadow-[0_0_14px_rgba(0,230,57,0.3)]">
+          <canvas
+            id="santa-avatar-canvas"
+            width="24"
+            height="24"
+            class="pixel-canvas h-full w-full"
+            role="img"
+            aria-label="8-bit bearded host portrait wearing a red and white Santa hat"
+          ></canvas>
         </div>
 
-        <!-- Scroll Indicator (Triggers Navigation & Commentary View) -->
-        <a href="#commentary" class="z-10 group flex flex-col items-center gap-2 cursor-pointer pb-2 hover:opacity-80 transition-opacity">
-            <span class="text-[11px] uppercase tracking-widest text-neutral-400 font-medium group-hover:text-neutral-700 dark:group-hover:text-neutral-200 transition-colors">Scroll for Commentary</span>
-            <div class="w-8 h-8 rounded-full border border-neutral-300 dark:border-neutral-700 flex items-center justify-center animate-bounce">
-                <i class="fa-solid fa-arrow-down text-xs text-neutral-500 dark:text-neutral-400"></i>
-            </div>
-        </a>
+        <div class="min-w-0 flex-1">
+          <h1 class="dk-neon-text text-lg leading-tight font-black tracking-tight uppercase sm:text-xl">
+            2026 CHRISTMAS MIRACLE NFL CONTEST
+          </h1>
+          <p class="mt-1 text-[11px] font-semibold text-[#98f5b8]">
+            Christmas Day Slate • Locks Fri 12:00 PM CT
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <form id="contest-form" class="space-y-3" novalidate>
+      <!-- Contestant Name -->
+      <section class="dk-frame rounded-2xl bg-[#0b0e0c] p-3">
+        <label for="contestant-name" class="block text-xs font-black tracking-wider text-[#39ff14] uppercase">
+          CONTESTANT NAME:
+        </label>
+        <input
+          id="contestant-name"
+          name="contestantName"
+          type="text"
+          required
+          autocomplete="name"
+          placeholder="Enter your name..."
+          class="mt-1.5 w-full rounded-xl border border-[#39ff14]/60 bg-black px-3.5 py-2.5 text-sm font-bold text-white placeholder-[#5f826a] focus:border-[#00e639] focus:outline-none focus:ring-2 focus:ring-[#00e639]/30"
+        />
+      </section>
+
+      <!-- Rules & Payout Card -->
+      <section class="dk-frame rounded-2xl bg-[#09120c] p-3 text-xs leading-relaxed">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#39ff14]/30 pb-2 text-xs font-black tracking-wide text-[#39ff14] uppercase sm:text-sm">
+          <span>BUY-IN: $100</span>
+          <span>PRIZE PAYOUTS: 65% / 25% / 10%</span>
+        </div>
+        <p class="mt-2 font-extrabold text-white">
+          12 TOTAL PICKS (4 PER GAME): <span class="text-[#39ff14]">1 SPREAD · 1 TOTAL · PICK OVER OR UNDER FOR EACH QB</span>
+        </p>
+        <p class="mt-1 text-[#c6f8d7]">
+          <span class="font-extrabold text-[#39ff14]">TIEBREAKER:</span> Total points across all 3 games (closest wins).
+        </p>
+        <div class="mt-2.5 flex items-center justify-between rounded-xl bg-black px-3 py-1.5 text-[11px] font-extrabold">
+          <span class="text-[#98f5b8]">Locks Fri 12:00 PM CT</span>
+          <span id="total-counter-badge" class="rounded-lg border border-[#39ff14]/60 bg-[#39ff14]/15 px-2.5 py-0.5 text-[#39ff14]">
+            0/12 total
+          </span>
+        </div>
+      </section>
+
+      <!-- Three Christmas Day Game Cards -->
+      <div id="games-container" class="space-y-3"></div>
+
+      <!-- Tiebreaker Card -->
+      <section class="dk-frame rounded-2xl bg-[#00e639] p-3 text-black">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <label for="tiebreaker-pts" class="block text-sm font-black tracking-tight uppercase">
+              TIEBREAKER - 3-GAME TOTAL PTS
+            </label>
+            <p class="text-xs font-bold text-black/85">Locks Fri 12:00 PM CT</p>
+          </div>
+          <input
+            id="tiebreaker-pts"
+            name="tiebreakerPoints"
+            type="number"
+            inputmode="numeric"
+            step="1"
+            min="0"
+            required
+            placeholder="e.g. 142"
+            class="w-full rounded-xl border-2 border-black bg-black px-3.5 py-2 text-base font-black text-[#39ff14] placeholder-[#5a8f6b] focus:outline-none sm:w-32"
+          />
+        </div>
+      </section>
+
+      <!-- Status / Validation Banner -->
+      <div id="status-banner" class="hidden rounded-2xl border px-3.5 py-2.5 text-xs font-bold" role="status"></div>
+
+      <!-- Full-Width SUBMIT PICKS Button -->
+      <button
+        id="submit-btn"
+        type="submit"
+        class="submit-cta w-full rounded-2xl py-4 text-base font-black tracking-wider uppercase"
+      >
+        SUBMIT PICKS
+      </button>
+    </form>
+
+    <!-- Confirmation Receipt Card -->
+    <section id="receipt-card" class="dk-frame mt-4 hidden rounded-2xl bg-[#08100b] p-4">
+      <div class="flex items-start justify-between gap-2 border-b border-[#39ff14]/30 pb-2.5">
+        <div>
+          <p class="text-[10px] font-black tracking-widest text-[#39ff14] uppercase">Picks Confirmed</p>
+          <h2 id="receipt-name" class="text-lg font-black text-white"></h2>
+        </div>
+        <span id="receipt-sync-badge" class="rounded-lg border border-[#39ff14]/50 bg-[#39ff14]/15 px-2.5 py-1 text-[10px] font-extrabold text-[#39ff14]">
+          Saved Locally
+        </span>
+      </div>
+
+      <ul id="receipt-picks" class="mt-3 space-y-1.5 text-xs"></ul>
+
+      <div class="mt-3 flex items-center justify-between rounded-xl border border-[#39ff14]/30 bg-black px-3 py-2 text-xs font-extrabold">
+        <span class="text-[#98f5b8]">Tiebreaker (3-Game Total)</span>
+        <span id="receipt-tb" class="text-[#39ff14]"></span>
+      </div>
+
+      <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <button
+          id="copy-chat-btn"
+          type="button"
+          class="submit-cta rounded-xl px-3 py-3 text-xs font-black uppercase"
+        >
+          Copy Picks for Group Chat
+        </button>
+        <button
+          id="new-entry-btn"
+          type="button"
+          class="rounded-xl border border-[#39ff14]/60 bg-black px-3 py-3 text-xs font-extrabold text-[#39ff14] hover:bg-[#39ff14]/15"
+        >
+          Edit / New Entry
+        </button>
+      </div>
     </section>
+  </main>
 
-    <!-- SECTION 2: COMMENTARY & GALLERY SECTION -->
-    <main id="commentary" class="max-w-6xl mx-auto px-6 py-20 min-h-screen flex flex-col justify-center">
-        
-        <!-- Section Title & Switcher Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-neutral-200 dark:border-neutral-800 pb-6 gap-4">
-            <div>
-                <h2 class="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-100">
-                    Behind the Lens
-                </h2>
-                <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-2 font-light">
-                    Essays, technical thoughts, and stories behind recent captures.
-                </p>
-            </div>
-            
-            <!-- Quick Interactive Switcher -->
-            <div class="flex items-center space-x-2">
-                <span class="text-xs uppercase tracking-wider text-neutral-400 mr-2">Browse Posts:</span>
-                <button onclick="prevPhoto()" class="w-9 h-9 rounded-full border border-neutral-300 dark:border-neutral-700 flex items-center justify-center hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors">
-                    <i class="fa-solid fa-chevron-left text-xs"></i>
-                </button>
-                <span id="currentCounter" class="text-xs font-mono px-2 text-neutral-500">1 / 3</span>
-                <button onclick="nextPhoto()" class="w-9 h-9 rounded-full border border-neutral-300 dark:border-neutral-700 flex items-center justify-center hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </button>
-            </div>
-        </div>
+  <script>
+    // Configure your Google Apps Script Web App doPost(e) URL here
+    const WEBHOOK_URL = '';
+    const LOCAL_SUBMISSIONS_KEY = 'xmas_miracle_2026_submissions';
 
-        <!-- Featured Commentary Active Display -->
-        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-20 fade-in">
-            <!-- Commentary Meta & Exif info -->
-            <div class="lg:col-span-4 bg-white dark:bg-neutral-900 p-6 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 shadow-sm space-y-6">
-                <div>
-                    <h3 class="text-xs uppercase tracking-widest text-neutral-400 font-semibold mb-3">Camera & Setup</h3>
-                    <ul class="text-xs space-y-2 text-neutral-600 dark:text-neutral-300 font-mono">
-                        <li class="flex justify-between border-b border-neutral-100 dark:border-neutral-800/60 pb-1.5">
-                            <span class="text-neutral-400">Camera</span>
-                            <span id="exifCamera">Leica M11</span>
-                        </li>
-                        <li class="flex justify-between border-b border-neutral-100 dark:border-neutral-800/60 pb-1.5">
-                            <span class="text-neutral-400">Lens</span>
-                            <span id="exifLens">Summilux-M 35mm f/1.4</span>
-                        </li>
-                        <li class="flex justify-between border-b border-neutral-100 dark:border-neutral-800/60 pb-1.5">
-                            <span class="text-neutral-400">Settings</span>
-                            <span id="exifSettings">f/2.8 • 1/500s • ISO 100</span>
-                        </li>
-                        <li class="flex justify-between">
-                            <span class="text-neutral-400">Time</span>
-                            <span id="exifTime">06:14 AM</span>
-                        </li>
-                    </ul>
-                </div>
+    // Render crisp 8-bit bearded Santa-hat portrait onto the 24x24 canvas
+    function renderPixelSantaAvatar() {
+      try {
+        const canvas = document.getElementById('santa-avatar-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
 
-                <div class="pt-2 border-t border-neutral-100 dark:border-neutral-800">
-                    <h3 class="text-xs uppercase tracking-widest text-neutral-400 font-semibold mb-3">Actions</h3>
-                    <div class="flex gap-2">
-                        <button onclick="likeCurrentPost()" class="flex-1 py-2 px-3 border border-neutral-200 dark:border-neutral-800 rounded-xl text-xs font-medium flex items-center justify-center gap-2 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">
-                            <i id="likeIcon" class="fa-regular fa-heart text-red-500"></i>
-                            <span id="likeCount">142</span>
-                        </button>
-                        <button onclick="sharePost()" class="flex-1 py-2 px-3 border border-neutral-200 dark:border-neutral-800 rounded-xl text-xs font-medium flex items-center justify-center gap-2 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">
-                            <i class="fa-regular fa-paper-plane"></i>
-                            <span>Share</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
+        const palette = {
+          '.': null,
+          'K': '#090d0a',
+          'G': '#1a3322',
+          'R': '#e0192b',
+          'D': '#9e0d1b',
+          'W': '#ffffff',
+          'S': '#e6b69b',
+          'H': '#c99679',
+          'E': '#1f2d3d',
+          'B': '#6e5a4f',
+          'T': '#4a3b33',
+          'N': '#182633'
+        };
 
-            <!-- Main Commentary Text Card -->
-            <div class="lg:col-span-8 bg-white dark:bg-neutral-900 p-8 md:p-10 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 shadow-sm relative">
-                <div class="flex items-center justify-between mb-6">
-                    <span id="cardCategory" class="text-xs uppercase tracking-widest text-neutral-400 font-semibold">Landscape • Story</span>
-                    <span id="cardDate" class="text-xs font-mono text-neutral-400">Oct 24, 2026</span>
-                </div>
-
-                <h2 id="cardTitle" class="font-serif text-2xl md:text-3xl text-neutral-900 dark:text-neutral-100 font-medium mb-6 leading-snug">
-                    Silent Reflections at Misty Dawn
-                </h2>
-
-                <div id="cardContent" class="prose dark:prose-invert text-neutral-600 dark:text-neutral-300 leading-relaxed space-y-4 font-light text-base md:text-lg">
-                    <p>
-                        Waking up before 5:00 AM always feels like a gamble with nature, but the stillness of Lake Bled at dawn rewarded every step in the freezing air. The light was soft and monochromatic, barely piercing through the thick low-hanging mist.
-                    </p>
-                    <p>
-                        I composed this shot using the natural frame of the overhanging branches. The goal was to capture the solitude—the feeling of the world being completely asleep while the water reflects a quiet, timeless morning.
-                    </p>
-                </div>
-
-                <!-- Author Bio Footer -->
-                <div class="mt-10 pt-6 border-t border-neutral-100 dark:border-neutral-800 flex items-center gap-4">
-                    <div class="w-10 h-10 rounded-full bg-neutral-300 dark:bg-neutral-700 overflow-hidden flex-shrink-0">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Photographer" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                        <p class="text-xs font-medium text-neutral-900 dark:text-neutral-100">Written by Visual Artist</p>
-                        <p class="text-[11px] text-neutral-400">Minimalist & Documentarian Photographer</p>
-                    </div>
-                </div>
-            </div>
-        </article>
-
-        <!-- Gallery Grid (Archive Quick-View) -->
-        <section id="gallery" class="space-y-6 pt-10">
-            <h3 class="font-serif text-2xl text-neutral-900 dark:text-neutral-100">Recent Archive</h3>
-            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Dynamic cards injected via JS -->
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="my-24 py-12 border-t border-b border-neutral-200 dark:border-neutral-800 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div class="space-y-4">
-                <span class="text-xs uppercase tracking-widest text-neutral-400 font-semibold">About the Journal</span>
-                <h3 class="font-serif text-3xl text-neutral-900 dark:text-neutral-100">A space for quiet observation and visual storytelling.</h3>
-                <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-light">
-                    This minimalist visual record focuses on geometry, light, and silence in urban and natural landscapes. Each photograph is paired with reflections on composition, mood, and technical context.
-                </p>
-            </div>
-            <div class="p-6 rounded-2xl bg-neutral-100 dark:bg-neutral-900/50 border border-neutral-200/60 dark:border-neutral-800/60 space-y-3">
-                <h4 class="text-sm font-semibold text-neutral-800 dark:text-neutral-200">Exhibitions & Features</h4>
-                <ul class="text-xs space-y-2 text-neutral-500 dark:text-neutral-400">
-                    <li class="flex justify-between"><span>Monochrome Annual</span> <span>2026</span></li>
-                    <li class="flex justify-between"><span>Nordic Light Collective</span> <span>2025</span></li>
-                    <li class="flex justify-between"><span>Minimalist Gallery Tokyo</span> <span>2024</span></li>
-                </ul>
-            </div>
-        </section>
-    </main>
-
-    <!-- SECTION 3: FOOTER & CONTACT -->
-    <footer id="contact" class="bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 py-12 px-6">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-neutral-500 dark:text-neutral-400">
-            <div class="font-serif italic text-base text-neutral-900 dark:text-neutral-100">
-                AURA
-            </div>
-            <div class="flex space-x-6">
-                <a href="#" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Instagram</a>
-                <a href="#" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Unsplash</a>
-                <a href="#" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Substack</a>
-                <a href="mailto:contact@aurajournal.com" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Email</a>
-            </div>
-            <p>© <span id="year"></span> Aura Visual Journal. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- ADD/EDIT MODAL FOR POSTS -->
-    <div id="postModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-neutral-900 rounded-2xl max-w-lg w-full p-6 md:p-8 border border-neutral-200 dark:border-neutral-800 shadow-2xl relative transform transition-all scale-95 opacity-0" id="modalContainer">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="font-serif text-xl text-neutral-900 dark:text-neutral-100">Add New Entry & Photo</h3>
-                <button onclick="closeModal()" class="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <form id="newEntryForm" onsubmit="handleFormSubmit(event)" class="space-y-4 text-xs">
-                <div>
-                    <label class="block text-neutral-500 uppercase tracking-wider mb-1 font-medium">Photo Title</label>
-                    <input type="text" id="inputTitle" required placeholder="e.g. Echoes of Concrete" class="w-full px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-1 focus:ring-neutral-400">
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-neutral-500 uppercase tracking-wider mb-1 font-medium">Category</label>
-                        <input type="text" id="inputCategory" required placeholder="Architecture" class="w-full px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-1 focus:ring-neutral-400">
-                    </div>
-                    <div>
-                        <label class="block text-neutral-500 uppercase tracking-wider mb-1 font-medium">Location</label>
-                        <input type="text" id="inputLocation" required placeholder="Berlin, Germany" class="w-full px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-1 focus:ring-neutral-400">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-neutral-500 uppercase tracking-wider mb-1 font-medium">Image URL</label>
-                    <input type="url" id="inputUrl" required placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-1 focus:ring-neutral-400">
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-neutral-500 uppercase tracking-wider mb-1 font-medium">Camera</label>
-                        <input type="text" id="inputCamera" placeholder="Leica M11" class="w-full px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-1 focus:ring-neutral-400">
-                    </div>
-                    <div>
-                        <label class="block text-neutral-500 uppercase tracking-wider mb-1 font-medium">Settings EXIF</label>
-                        <input type="text" id="inputSettings" placeholder="f/1.4 • 1/1000s" class="w-full px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-1 focus:ring-neutral-400">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-neutral-500 uppercase tracking-wider mb-1 font-medium">Commentary / Story</label>
-                    <textarea id="inputStory" rows="3" required placeholder="Write the thoughts behind this photo..." class="w-full px-3 py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-1 focus:ring-neutral-400"></textarea>
-                </div>
-
-                <div class="pt-4 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">Cancel</button>
-                    <button type="submit" class="px-5 py-2 bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 font-medium transition-colors">Publish Post</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Notification Toast -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 px-4 py-3 rounded-xl shadow-xl text-xs font-medium transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2">
-        <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
-        <span id="toastMessage">Action completed successfully</span>
-    </div>
-
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        // Sample photography data journal entries
-        const initialPosts = [
-            {
-                id: 1,
-                title: "Silent Reflections at Misty Dawn",
-                category: "Landscape • Monochrome",
-                location: "Lake Bled, Slovenia",
-                date: "October 24, 2026",
-                imageUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=80",
-                camera: "Leica M11",
-                lens: "Summilux-M 35mm f/1.4",
-                settings: "f/2.8 • 1/500s • ISO 100",
-                time: "06:14 AM",
-                likes: 142,
-                liked: false,
-                story: "Waking up before 5:00 AM always feels like a gamble with nature, but the stillness of Lake Bled at dawn rewarded every step in the freezing air. The light was soft and monochromatic, barely piercing through the thick low-hanging mist.\n\nI composed this shot using the natural frame of the overhanging branches. The goal was to capture the solitude—the feeling of the world being completely asleep while the water reflects a quiet, timeless morning."
-            },
-            {
-                id: 2,
-                title: "Monolithic Shadows & Geometric Glass",
-                category: "Architecture • Urban",
-                location: "Tokyo, Japan",
-                date: "November 02, 2026",
-                imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80",
-                camera: "Fujifilm X-Pro3",
-                lens: "XF 23mm f/2 R WR",
-                settings: "f/8.0 • 1/1000s • ISO 160",
-                time: "02:30 PM",
-                likes: 98,
-                liked: false,
-                story: "Midday sun in Ginza creates intense, hard-edged light that transforms glass skyscrapers into abstract canvases. I waited at the intersection for nearly forty minutes until the sunlight hit the adjacent facade at a perfect 45-degree angle.\n\nThe minimalist silhouette of the building structure cut sharply against the bright sky, proving that harsh midday light can be a powerful tool when leaning into high-contrast geometry."
-            },
-            {
-                id: 3,
-                title: "Solitude on the Pacific Ridge",
-                category: "Nature • Atmosphere",
-                location: "Big Sur, California",
-                date: "September 15, 2026",
-                imageUrl: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1800&q=80",
-                camera: "Sony A7R V",
-                lens: "FE 24-70mm f/2.8 GM II",
-                settings: "f/5.6 • 1/250s • ISO 200",
-                time: "06:45 PM",
-                likes: 215,
-                liked: false,
-                story: "Coastal fog rolling over the Highway 1 cliffs is one of the most hypnotic sights in northern California. As dusk settled, the golden hour light filtered softly through the maritime mist, smoothing out the harsh coastline into ethereal layers.\n\nI chose a wide focal length to emphasize scale, letting the endless horizon evoke a deep sense of calm and perspective."
-            }
+        const sprite = [
+          '........RRRRRR..........',
+          '.......RRRRRRRRR........',
+          '......RRRRRRRRRRR.......',
+          '.....RRRRRRRRRRRRWW.....',
+          '....WWWWWWWWWWWWWWWW....',
+          '....WWWWWWWWWWWWWWWW....',
+          '.....SSSSSSSSSSSSSS.....',
+          '.....SHSSSSSSSSSSHS.....',
+          '.....SSBBSSSSSSBBSS.....',
+          '.....SSEESSSSSSEESS.....',
+          '.....SSSSSSSSSSSSSS.....',
+          '.....SSSSSSHHSSSSSS.....',
+          '.....SSBBBBBBBBBBSS.....',
+          '.....SSBBWWWWWWBBSS.....',
+          '......SBBTTTTTTBBS......',
+          '.......BBBBBBBBBB.......',
+          '........TTTTTTTT........',
+          '......NNNNSSSSNNNN......',
+          '....NNNNNNNNNNNNNNNN....',
+          '...NNNNNNGGGGGNNNNNN....',
+          '..NNNNNNNGGGGGNNNNNNN...',
+          '..NNNNNNNNNNNNNNNNNNN...',
+          '..NNNNNNNNNNNNNNNNNNN...',
+          '..NNNNNNNNNNNNNNNNNNN...'
         ];
 
-        let posts = [...initialPosts];
-        let currentIndex = 0;
-
-        // Initialize state
-        document.addEventListener('DOMContentLoaded', () => {
-            // Set current date on header
-            const dateOptions = { month: 'short', day: 'numeric', year: 'numeric' };
-            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', dateOptions);
-            document.getElementById('year').textContent = new Date().getFullYear();
-
-            // Load initial post
-            updateActiveDisplay();
-            renderGalleryGrid();
-
-            // Theme setup
-            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                document.documentElement.classList.add('dark');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sprite.forEach((row, y) => {
+          for (let x = 0; x < row.length; x++) {
+            const color = palette[row[x]];
+            if (color) {
+              ctx.fillStyle = color;
+              ctx.fillRect(x, y, 1, 1);
             }
+          }
         });
+      } catch (_) {
+        // Ignore canvas errors in restricted environments
+      }
+    }
 
-        // Scroll listener to toggle header menu appearance
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('navbar');
-            const heroHeight = document.getElementById('hero').offsetHeight;
+    // Inline SVG team crests
+    const CRESTS = {
+      GB: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><rect width="36" height="28" rx="5" fill="#183725"/><ellipse cx="18" cy="14" rx="14" ry="9" fill="none" stroke="#ffb612" stroke-width="2.5"/><text x="18" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">GB</text></svg>`,
+      CHI: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><ellipse cx="18" cy="14" rx="15" ry="11" fill="#0b162a" stroke="#c83803" stroke-width="2.5"/><text x="18" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">CHI</text></svg>`,
+      BUF: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><rect width="36" height="28" rx="5" fill="#00338d"/><path d="M5 17 L24 9 L31 12 L15 21 Z" fill="#c60c30"/><text x="18" y="17" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="900">BUF</text></svg>`,
+      DEN: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><rect width="36" height="28" rx="5" fill="#fb4f14"/><path d="M4 21 L28 7 L33 13 L12 24 Z" fill="#002244"/><text x="18" y="17" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="900">DEN</text></svg>`,
+      LA: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><rect width="36" height="28" rx="5" fill="#003594"/><circle cx="18" cy="14" r="9.5" fill="none" stroke="#ffa300" stroke-width="2.5"/><text x="18" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">LA</text></svg>`,
+      SEA: `<svg viewBox="0 0 36 28" class="h-6 w-8 shrink-0" aria-hidden="true"><rect width="36" height="28" rx="5" fill="#002244"/><path d="M4 13 Q18 4 32 13 L25 21 L11 21 Z" fill="#69be28"/><text x="18" y="17.5" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="900">SEA</text></svg>`
+    };
 
-            // When scrolled down slightly past landing page frame, show menu bar
-            if (window.scrollY > heroHeight * 0.2) {
-                nav.classList.remove('-translate-y-full', 'opacity-0');
-                nav.classList.add('translate-y-0', 'opacity-100');
-            } else {
-                nav.classList.add('-translate-y-full', 'opacity-0');
-                nav.classList.remove('translate-y-0', 'opacity-100');
-            }
+    const GAMES = [
+      {
+        id: 'gb_chi',
+        time: 'FRI DEC 25 · 12:00 PM CT',
+        matchup: 'GB PACKERS @ CHI BEARS',
+        away: 'GB',
+        home: 'CHI',
+        groups: [
+          {
+            key: 'gb_chi_spread',
+            label: '1) SPREAD (PICK 1)',
+            options: ['GB PACKERS +3.5 (-119)', 'CHI BEARS -3.5 (-101)']
+          },
+          {
+            key: 'gb_chi_total',
+            label: '2) GAME TOTAL (PICK 1)',
+            options: ['OVER 48.5 (-104)', 'UNDER 48.5 (-115)']
+          },
+          {
+            key: 'gb_chi_qb1',
+            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — J. LOVE',
+            options: ['J. LOVE OVER 268.5', 'J. LOVE UNDER 268.5']
+          },
+          {
+            key: 'gb_chi_qb2',
+            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — C. WILLIAMS',
+            options: ['C. WILLIAMS OVER 237.5', 'C. WILLIAMS UNDER 237.5']
+          }
+        ]
+      },
+      {
+        id: 'buf_den',
+        time: 'FRI DEC 25 · 3:30 PM CT',
+        matchup: 'BUF BILLS @ DEN BRONCOS',
+        away: 'BUF',
+        home: 'DEN',
+        groups: [
+          {
+            key: 'buf_den_spread',
+            label: '1) SPREAD (PICK 1)',
+            options: ['BUF BILLS -3 (-117)', 'DEN BRONCOS +3 (-102)']
+          },
+          {
+            key: 'buf_den_total',
+            label: '2) GAME TOTAL (PICK 1)',
+            options: ['OVER 52.5 (-108)', 'UNDER 52.5 (-111)']
+          },
+          {
+            key: 'buf_den_qb1',
+            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — J. ALLEN',
+            options: ['J. ALLEN OVER 240.5', 'J. ALLEN UNDER 240.5']
+          },
+          {
+            key: 'buf_den_qb2',
+            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — B. NIX',
+            options: ['B. NIX OVER 232.5', 'B. NIX UNDER 232.5']
+          }
+        ]
+      },
+      {
+        id: 'la_sea',
+        time: 'FRI DEC 25 · 7:15 PM CT',
+        matchup: 'LA RAMS @ SEA SEAHAWKS',
+        away: 'LA',
+        home: 'SEA',
+        groups: [
+          {
+            key: 'la_sea_spread',
+            label: '1) SPREAD (PICK 1)',
+            options: ['LA RAMS +3.5 (-109)', 'SEA SEAHAWKS -3.5 (-110)']
+          },
+          {
+            key: 'la_sea_total',
+            label: '2) GAME TOTAL (PICK 1)',
+            options: ['OVER 38.5 (-114)', 'UNDER 38.5 (-105)']
+          },
+          {
+            key: 'la_sea_qb1',
+            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — S. DARNOLD',
+            options: ['S. DARNOLD OVER 214.5', 'S. DARNOLD UNDER 214.5']
+          },
+          {
+            key: 'la_sea_qb2',
+            label: '3) QB PASSING YARDS (PICK OVER OR UNDER FOR EACH QB) — M. STAFFORD',
+            options: ['M. STAFFORD OVER 194.5', 'M. STAFFORD UNDER 194.5']
+          }
+        ]
+      }
+    ];
+
+    const selectedPicks = {};
+    let lastChatSummary = '';
+
+    function saveSubmissionLocally(payload) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(LOCAL_SUBMISSIONS_KEY) || '[]');
+        existing.push(payload);
+        localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(existing));
+      } catch (_) {
+        // Ignore storage errors
+      }
+    }
+
+    function renderGames() {
+      const container = document.getElementById('games-container');
+      container.innerHTML = '';
+
+      GAMES.forEach((game) => {
+        const section = document.createElement('section');
+        section.className = 'dk-frame rounded-2xl bg-[#0b0e0c] p-3';
+
+        const header = `
+          <div class="mb-2.5 flex items-center justify-between gap-2 border-b border-[#39ff14]/30 pb-2">
+            <div class="flex items-center gap-2 min-w-0">
+              ${CRESTS[game.away]}
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold tracking-wider text-[#98f5b8] uppercase">${game.time}</p>
+                <h2 class="truncate text-sm font-black text-white">${game.matchup}</h2>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span data-game-counter="${game.id}" class="rounded-lg border border-[#39ff14]/50 bg-black px-2 py-0.5 text-[11px] font-black text-[#39ff14]">
+                0/4
+              </span>
+              ${CRESTS[game.home]}
+            </div>
+          </div>
+        `;
+
+        const groups = game.groups.map((grp) => {
+          const buttons = grp.options.map((opt) => {
+            const safeVal = opt.replace(/"/g, '&quot;');
+            return `
+              <button
+                type="button"
+                data-game="${game.id}"
+                data-group="${grp.key}"
+                data-value="${safeVal}"
+                aria-pressed="false"
+                class="pick-btn flex items-center gap-2 rounded-xl border border-[#39ff14]/30 bg-black px-2.5 py-2.5 text-left text-xs font-bold text-[#d8ffe2] hover:border-[#39ff14]/70"
+              >
+                <span class="pick-check inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#39ff14]/60 text-[10px] font-black text-black"></span>
+                <span class="leading-snug">${opt}</span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="mt-2.5 first:mt-0">
+              <p class="mb-1 text-[10px] font-black tracking-wider text-[#39ff14] uppercase">${grp.label}</p>
+              <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                ${buttons}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        section.innerHTML = header + groups;
+        container.appendChild(section);
+      });
+
+      container.querySelectorAll('.pick-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.group;
+          const val = btn.dataset.value;
+          selectedPicks[key] = val;
+
+          container.querySelectorAll(`.pick-btn[data-group="${key}"]`).forEach((sib) => {
+            const active = sib.dataset.value === val;
+            sib.setAttribute('aria-pressed', String(active));
+            const box = sib.querySelector('.pick-check');
+            box.classList.toggle('bg-[#00e639]', active);
+            box.classList.toggle('border-[#00e639]', active);
+            box.textContent = active ? '✓' : '';
+          });
+
+          updateCounters();
         });
+      });
+    }
 
-        // Update hero and commentary section based on active post index
-        function updateActiveDisplay() {
-            const post = posts[currentIndex];
+    function updateCounters() {
+      let totalCount = 0;
 
-            // Hero section updates
-            document.getElementById('mainPhoto').src = post.imageUrl;
-            document.getElementById('mainTitle').textContent = post.title;
-            document.getElementById('mainCategory').textContent = post.category;
-            document.getElementById('mainLocation').innerHTML = `<i class="fa-solid fa-location-dot text-neutral-400 mr-1.5"></i> ${post.location}`;
-            document.getElementById('mainDate').innerHTML = `<i class="fa-regular fa-calendar text-neutral-400 mr-1.5"></i> ${post.date}`;
-
-            // Commentary Card updates
-            document.getElementById('cardCategory').textContent = post.category;
-            document.getElementById('cardDate').textContent = post.date;
-            document.getElementById('cardTitle').textContent = post.title;
-            
-            // Format story paragraphs
-            const paragraphs = post.story.split('\n\n').map(p => `<p>${p}</p>`).join('');
-            document.getElementById('cardContent').innerHTML = paragraphs;
-
-            // Exif updates
-            document.getElementById('exifCamera').textContent = post.camera || 'Leica M11';
-            document.getElementById('exifLens').textContent = post.lens || '35mm Prime';
-            document.getElementById('exifSettings').textContent = post.settings || 'f/2.8 • ISO 100';
-            document.getElementById('exifTime').textContent = post.time || '07:00 AM';
-
-            // Likes update
-            document.getElementById('likeCount').textContent = post.likes;
-            const likeIcon = document.getElementById('likeIcon');
-            if (post.liked) {
-                likeIcon.classList.remove('fa-regular');
-                likeIcon.classList.add('fa-solid', 'text-red-500');
-            } else {
-                likeIcon.classList.remove('fa-solid');
-                likeIcon.classList.add('fa-regular');
-            }
-
-            // Counter indicator
-            document.getElementById('currentCounter').textContent = `${currentIndex + 1} / ${posts.length}`;
+      GAMES.forEach((game) => {
+        const count = game.groups.reduce((acc, g) => acc + (selectedPicks[g.key] ? 1 : 0), 0);
+        totalCount += count;
+        const badge = document.querySelector(`[data-game-counter="${game.id}"]`);
+        if (badge) {
+          badge.textContent = `${count}/4`;
+          badge.classList.toggle('bg-[#00e639]', count === 4);
+          badge.classList.toggle('text-black', count === 4);
         }
+      });
 
-        // Navigation through posts
-        function nextPhoto() {
-            currentIndex = (currentIndex + 1) % posts.length;
-            updateActiveDisplay();
+      const totalBadge = document.getElementById('total-counter-badge');
+      totalBadge.textContent = `${totalCount}/12 total`;
+      totalBadge.classList.toggle('bg-[#00e639]', totalCount === 12);
+      totalBadge.classList.toggle('text-black', totalCount === 12);
+    }
+
+    function showStatus(msg, isError = false) {
+      const banner = document.getElementById('status-banner');
+      banner.classList.remove('hidden', 'border-rose-500', 'bg-rose-950/70', 'text-rose-200', 'border-[#39ff14]', 'bg-[#0b1f12]', 'text-[#b7ffca]');
+      if (isError) {
+        banner.classList.add('border-rose-500', 'bg-rose-950/70', 'text-rose-200');
+      } else {
+        banner.classList.add('border-[#39ff14]', 'bg-[#0b1f12]', 'text-[#b7ffca]');
+      }
+      banner.textContent = msg;
+    }
+
+    function copyText(text, onOk) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onOk).catch(() => fallbackCopy(text, onOk));
+        } else {
+          fallbackCopy(text, onOk);
         }
+      } catch (_) {
+        fallbackCopy(text, onOk);
+      }
+    }
 
-        function prevPhoto() {
-            currentIndex = (currentIndex - 1 + posts.length) % posts.length;
-            updateActiveDisplay();
+    function fallbackCopy(text, onOk) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (onOk) onOk();
+    }
+
+    async function sendWebhookPayload(url, payload) {
+      return fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    document.getElementById('contest-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nameInput = document.getElementById('contestant-name');
+      const tbInput = document.getElementById('tiebreaker-pts');
+      const submitBtn = document.getElementById('submit-btn');
+
+      const contestantName = nameInput.value.trim();
+      if (!contestantName) {
+        showStatus('Please enter your Contestant Name.', true);
+        nameInput.focus();
+        return;
+      }
+
+      const missingCount = GAMES.reduce((acc, g) => (
+        acc + g.groups.filter((grp) => !selectedPicks[grp.key]).length
+      ), 0);
+
+      if (missingCount > 0) {
+        showStatus(`Please complete all 12 picks (${missingCount} remaining).`, true);
+        return;
+      }
+
+      const rawTb = tbInput.value.trim();
+      const tbNum = Number(rawTb);
+      if (rawTb === '' || !Number.isInteger(tbNum) || tbNum < 0) {
+        showStatus('Please enter a valid whole number for the Tiebreaker.', true);
+        tbInput.focus();
+        return;
+      }
+
+      const payload = {
+        type: 'entry',
+        contest: '2026 CHRISTMAS MIRACLE NFL CONTEST',
+        contestantName,
+        picks: { ...selectedPicks },
+        tiebreakerPoints: tbNum,
+        submittedAt: new Date().toISOString()
+      };
+
+      saveSubmissionLocally(payload);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SUBMITTING...';
+
+      const webhookUrl = WEBHOOK_URL.trim();
+      let badge = 'Saved Locally';
+
+      if (webhookUrl) {
+        try {
+          await sendWebhookPayload(webhookUrl, payload);
+          badge = 'Sent to Google Sheets';
+          showStatus('Picks submitted! Sent to Google Sheets and receipt generated below.', false);
+        } catch (_) {
+          badge = 'Saved Locally';
+          showStatus('Could not reach Google Sheets webhook, so your picks were saved locally.', true);
         }
+      } else {
+        showStatus('Picks saved locally. Set WEBHOOK_URL in the script to send straight to Google Sheets.', false);
+      }
 
-        function selectPhoto(index) {
-            currentIndex = index;
-            updateActiveDisplay();
-            // Smooth scroll to top landing photo
-            document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
-        }
+      renderReceipt(payload, badge);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'SUBMIT PICKS';
+    });
 
-        // Render Archive Grid
-        function renderGalleryGrid() {
-            const grid = document.getElementById('galleryGrid');
-            grid.innerHTML = posts.map((post, index) => `
-                <div onclick="selectPhoto(${index})" class="group cursor-pointer bg-white dark:bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800 hover:shadow-lg transition-all duration-300">
-                    <div class="relative h-48 overflow-hidden bg-neutral-200 dark:bg-neutral-800">
-                        <img src="${post.imageUrl}" alt="${post.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/262626/ffffff?text=Photo'">
-                        <span class="absolute top-3 right-3 text-[10px] bg-black/60 backdrop-blur-md text-white px-2 py-0.5 rounded-full font-mono">${post.date}</span>
-                    </div>
-                    <div class="p-5">
-                        <span class="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">${post.category}</span>
-                        <h4 class="font-serif text-lg text-neutral-900 dark:text-neutral-100 font-medium line-clamp-1 mt-1 group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">${post.title}</h4>
-                        <p class="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 mt-2 font-light">${post.story}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
+    function renderReceipt(payload, badge) {
+      document.getElementById('receipt-name').textContent = payload.contestantName;
+      document.getElementById('receipt-sync-badge').textContent = badge;
+      document.getElementById('receipt-tb').textContent = `${payload.tiebreakerPoints} PTS`;
 
-        // Interaction: Like Post
-        function likeCurrentPost() {
-            const post = posts[currentIndex];
-            if (!post.liked) {
-                post.likes += 1;
-                post.liked = true;
-                showToast('Added to your liked posts.');
-            } else {
-                post.likes -= 1;
-                post.liked = false;
-            }
-            updateActiveDisplay();
-        }
+      const list = document.getElementById('receipt-picks');
+      list.innerHTML = '';
 
-        // Interaction: Share Post
-        function sharePost() {
-            const dummyUrl = window.location.href;
-            const tempInput = document.createElement('input');
-            document.body.appendChild(tempInput);
-            tempInput.value = dummyUrl;
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast('Link copied to clipboard!');
-        }
+      const chatLines = [
+        `🎄 2026 CHRISTMAS MIRACLE — ${payload.contestantName}`,
+        `Buy-in: $100 | Prize Payouts: 65% / 25% / 10% | Locks Fri 12:00 PM CT`
+      ];
 
-        // Toggle Dark/Light Theme
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
-            showToast(`Switched to ${document.documentElement.classList.contains('dark') ? 'Dark' : 'Light'} theme`);
-        }
+      GAMES.forEach((g) => {
+        chatLines.push(`\n${g.matchup}`);
+        g.groups.forEach((grp) => {
+          const val = payload.picks[grp.key];
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 rounded-lg bg-black px-2.5 py-1.5';
+          li.innerHTML = `<span class="text-[#98f5b8]">${g.away}@${g.home}</span><span class="font-bold text-white text-right">${val}</span>`;
+          list.appendChild(li);
+          chatLines.push(`• ${val}`);
+        });
+      });
 
-        // Modal Form Controls
-        function openModal() {
-            const modal = document.getElementById('postModal');
-            const container = document.getElementById('modalContainer');
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                container.classList.remove('scale-95', 'opacity-0');
-                container.classList.add('scale-100', 'opacity-100');
-            }, 10);
-        }
+      chatLines.push(`\nTiebreaker (3-Game Total): ${payload.tiebreakerPoints} PTS`);
+      lastChatSummary = chatLines.join('\n');
 
-        function closeModal() {
-            const container = document.getElementById('modalContainer');
-            container.classList.remove('scale-100', 'opacity-100');
-            container.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => {
-                document.getElementById('postModal').classList.add('hidden');
-            }, 200);
-        }
+      const receiptCard = document.getElementById('receipt-card');
+      receiptCard.classList.remove('hidden');
+      receiptCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
-        // Handle Form Submission for New Photo/Commentary Entry
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const title = document.getElementById('inputTitle').value;
-            const category = document.getElementById('inputCategory').value;
-            const location = document.getElementById('inputLocation').value;
-            const url = document.getElementById('inputUrl').value;
-            const camera = document.getElementById('inputCamera').value || 'Leica M11';
-            const settings = document.getElementById('inputSettings').value || 'f/2.8 • 1/250s';
-            const story = document.getElementById('inputStory').value;
+    document.getElementById('copy-chat-btn').addEventListener('click', () => {
+      if (!lastChatSummary) return;
+      copyText(lastChatSummary, () => {
+        showStatus('Copied picks for group chat!', false);
+      });
+    });
 
-            const newPost = {
-                id: Date.now(),
-                title: title,
-                category: category,
-                location: location,
-                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                imageUrl: url,
-                camera: camera,
-                lens: "Custom Prime",
-                settings: settings,
-                time: "Just now",
-                likes: 1,
-                liked: false,
-                story: story
-            };
+    document.getElementById('new-entry-btn').addEventListener('click', () => {
+      document.getElementById('receipt-card').classList.add('hidden');
+      document.getElementById('contestant-name').focus();
+    });
 
-            posts.unshift(newPost);
-            currentIndex = 0;
-            updateActiveDisplay();
-            renderGalleryGrid();
-            closeModal();
-            document.getElementById('newEntryForm').reset();
-            showToast('New post published to landing view!');
-            
-            // Scroll to top to see new photo
-            document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Helper Toast Notification
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMessage').textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-    </script>
+    renderPixelSantaAvatar();
+    renderGames();
+    updateCounters();
+  </script>
 </body>
 </html>
